@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Universe for Tanishka</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}
+body{font:17px/1.6 Nunito,system-ui,sans-serif;color:#FAF8FF;background:linear-gradient(180deg,#24203F,#3b3170 45%,#9380DB 80%,#B9A7F5);background-attachment:fixed;text-align:center}
+#sky{position:fixed;inset:0;z-index:-1}
+section{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 18px;gap:14px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.15}h1{font-size:clamp(34px,9vw,64px)}h2{font-size:clamp(26px,7vw,44px)}
+.k{letter-spacing:.2em;font-size:13px;color:#E8DFFF}p{max-width:34ch;margin:0}
+button{font:700 15px Nunito,sans-serif;color:#24203F;background:#FAF8FF;border:0;border-radius:99px;padding:14px 26px;min-height:48px;cursor:pointer;box-shadow:0 0 24px #E8DFFF88;transition:transform .15s}
+button:active{transform:scale(.96)}
+.hide{display:none!important}.fade{animation:fd .8s ease both}@keyframes fd{from{opacity:0;transform:translateY(14px)}}
+.stars{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:420px}
+.st{width:58px;height:58px;font-size:30px;padding:0;background:#ffffff22;color:#fff3b0;box-shadow:none}.st.on{background:#fff3b0;color:#9380DB;box-shadow:0 0 30px #fff3b0}
+.card{background:#FAF8FF;color:#24203F;border-radius:22px;padding:22px;max-width:440px;width:100%;box-shadow:0 10px 40px #24203F55}
+.cake{position:relative;width:200px;height:170px;cursor:pointer}
+.l{position:absolute;left:50%;transform:translateX(-50%);border-radius:10px}
+.l1{bottom:0;width:200px;height:60px;background:#B9A7F5}.l2{bottom:58px;width:150px;height:50px;background:#f7c6d4}.l3{bottom:106px;width:100px;height:30px;background:#FAF8FF}
+.c{position:absolute;bottom:136px;width:8px;height:24px;background:#9fd3f0;border-radius:3px}
+.f{position:absolute;top:-16px;left:-2px;width:12px;height:16px;background:#ffd36b;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;box-shadow:0 0 14px #ffb347;animation:fl .3s infinite alternate}
+@keyframes fl{to{transform:scaleY(.8) rotate(4deg)}}.out .f{display:none}
+.letter{text-align:left;white-space:pre-wrap;background:#fffaf0;color:#24203F;border:3px solid #B9A7F5;border-radius:16px;padding:24px;max-width:520px;width:100%;min-height:200px;font-size:18px}
+#snd{position:fixed;top:12px;right:12px;padding:10px 14px;min-height:40px;font-size:13px;z-index:5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<canvas id="sky"></canvas><button id="snd">Sound: on</button>
+
+<section id="s1"><div class="k">A LITTLE SOMETHING FOR YOU...</div><h1>Hey, Tanishka!</h1>
+<p>Someone special is celebrating another trip around the sun.</p><p>I made a tiny little world for your birthday. Ready to explore?</p>
+<button data-go="s2">ENTER YOUR LITTLE UNIVERSE</button></section>
+
+<section id="s2" class="hide"><h2>WELCOME TO YOUR LITTLE UNIVERSE</h2><p>Tap the five stars to find little surprises.</p>
+<div class="stars" id="stars"></div><div class="card hide" id="msg"></div>
+<button id="toWish" class="hide" data-go="s3">YOU FOUND ALL FIVE STARS! NEXT</button></section>
+
+<section id="s3" class="hide"><h2>THE WISH CLOUD</h2><p>Every birthday deserves a few extra wishes.</p>
+<div class="card" id="wish">Tap below for a wish.</div><button id="gen">GENERATE A WISH</button><button data-go="s4">ONE MORE THING...</button></section>
+
+<section id="s4" class="hide"><h2>HAPPY BIRTHDAY, TANISHKA!</h2><div class="k">7 DECEMBER — YOUR DAY TO SHINE</div>
+<div class="cake" id="cake"><div class="l l1"></div><div class="l l2"></div><div class="l l3"></div></div>
+<p id="cm">Make a wish!</p><button id="blow">BLOW OUT THE CANDLES</button><button id="toL" class="hide" data-go="s5">OPEN YOUR LETTER</button></section>
+
+<section id="s5" class="hide"><h2>ONE LAST LITTLE MESSAGE...</h2><div class="letter" id="letter"></div>
+<p class="hide" id="sig">Made with friendship, creativity, and a little too much coding.</p><button id="again" class="hide">EXPERIENCE AGAIN</button></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const MSG=[["A Little Reminder","Never forget how awesome you are. Keep smiling, keep growing, and keep being yourself."],["A Birthday Wish","May this year bring you unexpected adventures, exciting opportunities, and countless reasons to smile."],["A Fun Fact","Official announcement: Today, you have full permission to be extra dramatic because it's your birthday."],["A Little Advice","Take more chances, enjoy the little things, and don't forget to celebrate your own progress."],["The Big Wish","Here's to more laughter, good memories, and amazing chapters ahead."]];
+const WISH=["May your next chapter be your favorite one yet.","More adventures, more laughter, fewer worries.","May good opportunities find you at the right time.","May you surprise yourself with everything you achieve.","More days worth remembering.","May your little dreams turn into big achievements.","More sunshine, more confidence, more happiness.","May every new beginning bring something wonderful.","May your playlists stay perfect and your plans work out.","Lots of cosy evenings and spontaneous plans.","May this year surprise you in the best ways.","Good food, good people and zero boring days."];
+const LETTER=`Hey Tanishka!
+
+Happiest Birthday!
+
+It's funny how some friendships start unexpectedly, but I'm genuinely glad we got to know each other.
+
+Wishing you a year full of happiness, exciting opportunities, unexpected adventures, beautiful memories, and countless reasons to smile.
+
+Keep being the fun, amazing person you are. Keep growing, keep exploring, and never stop chasing the things you want.
+
+Hope this little surprise brought a smile to your face.
+
+Have the BEST birthday!
+
+— Vedant`;
+let ac=null,snd=true;
+function beep(f,d=.15,t=0){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d);}catch(e){}}
+const chime=()=>[660,880,1320].forEach((f,i)=>beep(f,.3,i*.08));
+$('#snd').onclick=()=>{snd=!snd;$('#snd').textContent='Sound: '+(snd?'on':'off');};
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.add('hide'));const s=$('#'+id);s.classList.remove('hide');s.classList.add('fade');scrollTo(0,0);beep(520);if(id==='s5')type();}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const seen=new Set();
+MSG.forEach((m,i)=>{const b=document.createElement('button');b.className='st';b.textContent='★';b.setAttribute('aria-label',m[0]);b.onclick=()=>{b.classList.add('on');seen.add(i);chime();const c=$('#msg');c.classList.remove('hide','fade');void c.offsetWidth;c.classList.add('fade');c.innerHTML='<b></b><br><span></span>';c.firstChild.textContent=m[0];c.lastChild.textContent=m[1];if(seen.size===5)$('#toWish').classList.remove('hide');burst(40);};$('#stars').appendChild(b);});
+let wi=-1;$('#gen').onclick=()=>{let n;do n=Math.random()*WISH.length|0;while(n===wi);wi=n;const w=$('#wish');w.classList.remove('fade');void w.offsetWidth;w.classList.add('fade');w.textContent=WISH[n];chime();burst(25);};
+const cake=$('#cake');[70,92,114].forEach(x=>{const c=document.createElement('div');c.className='c';c.style.left=x+'px';c.innerHTML='<div class="f"></div>';cake.appendChild(c);});
+function blow(){if(cake.classList.contains('out'))return;cake.classList.add('out');beep(200,.4);[523,523,587,523,698,659].forEach((f,i)=>beep(f,.3,.3+i*.3));$('#cm').textContent='Wish made! Happy birthday!';$('#blow').classList.add('hide');$('#toL').classList.remove('hide');burst(200);}
+$('#blow').onclick=blow;cake.onclick=blow;
+let tt;function type(){clearTimeout(tt);const L=$('#letter');let i=0;L.textContent='';const step=()=>{L.textContent=LETTER.slice(0,++i);if(i<LETTER.length)tt=setTimeout(step,22);else{$('#sig').classList.remove('hide');$('#again').classList.remove('hide');}};step();}
+$('#again').onclick=()=>{seen.clear();document.querySelectorAll('.st').forEach(b=>b.classList.remove('on'));$('#msg').classList.add('hide');$('#toWish').classList.add('hide');cake.classList.remove('out');$('#blow').classList.remove('hide');$('#toL').classList.add('hide');$('#cm').textContent='Make a wish!';$('#sig').classList.add('hide');$('#again').classList.add('hide');go('s1');};
+// sky: stars, moon, shooting stars, confetti
+const cv=$('#sky'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let W,H,stars=[],parts=[],shoot=null;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;stars=Array.from({length:W*H/5000|0},()=>({x:Math.random()*W,y:Math.random()*H*.8,r:Math.random()*1.5+.3,p:Math.random()*6}));}
+addEventListener('resize',rs);rs();
+function burst(n){const C=['#fff3b0','#f7c6d4','#9fd3f0','#E8DFFF','#ffcfa8'];for(let i=0;i<(RM?n/4:n);i++)parts.push({x:Math.random()*W,y:-10-Math.random()*H*.4,vx:Math.random()*2-1,vy:2+Math.random()*3,c:C[i%5],l:300});}
+function loop(t){g.clearRect(0,0,W,H);
+g.fillStyle='#FAF8FF';g.shadowColor='#E8DFFF';g.shadowBlur=40;g.beginPath();g.arc(W*.8,H*.14,Math.min(W,H)*.06,0,7);g.fill();g.shadowBlur=0;
+stars.forEach(s=>{g.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));g.beginPath();g.arc(s.x,s.y,s.r,0,7);g.fill();});g.globalAlpha=1;
+if(!shoot&&Math.random()<.004&&!RM)shoot={x:Math.random()*W*.6,y:Math.random()*H*.3,l:1};
+if(shoot){g.strokeStyle='rgba(255,255,255,'+shoot.l+')';g.beginPath();g.moveTo(shoot.x,shoot.y);g.lineTo(shoot.x-60,shoot.y-25);g.stroke();shoot.x+=9;shoot.y+=4;shoot.l-=.02;if(shoot.l<=0)shoot=null;}
+parts=parts.filter(p=>(p.x+=p.vx,p.y+=p.vy,--p.l>0&&p.y<H));parts.forEach(p=>{g.fillStyle=p.c;g.fillRect(p.x,p.y,6,6);});
+requestAnimationFrame(loop);}requestAnimationFrame(loop);
+}
+</script></body></html>
