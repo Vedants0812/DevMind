@@ -945,7 +945,7 @@ function drawHouse(g, t) {
   px(g, '#6b3f2f', x + 37, y + 43, 14, 23); px(g, '#b86b3c', x + 38, y + 44, 12, 22);
   px(g, '#a05a30', x + 43, y + 44, 1, 22); px(g, '#ffd77a', x + 40, y + 47, 8, 4); px(g, '#6b3f2f', x + 43, y + 47, 2, 4);
   px(g, '#ffd84a', x + 47, y + 56, 2, 2);
-  g.drawImage(STAR_SPR, x + 40, y + 34);
+  px(g, '#3f8552', x + 41, y + 35, 6, 6); px(g, '#2f6b45', x + 43, y + 37, 2, 2); px(g, '#c0556a', x + 43, y + 40, 2, 2);
 }
 function drawLightPools(g, t) {
   g.globalAlpha = 0.16 + 0.05 * Math.sin(t * 2.2);
@@ -997,7 +997,6 @@ function drawTree(g, t) {
     if (on) { g.globalAlpha = 0.35; px(g, LC[i % 5], cx + lx - 1, by + ly - 1, 4, 4); g.globalAlpha = 1; }
     px(g, on ? LC[i % 5] : '#24493a', cx + lx, by + ly, 2, 2);
   });
-  g.drawImage(STAR_SPR, cx - 4, by - 58 + Math.round(Math.sin(t * 2)));
 }
 function drawPond(g, t) {
   oval(g, '#6aa864', PX_, PY_ + 1, PRX + 5, PRY + 5);
